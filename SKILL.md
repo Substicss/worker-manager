@@ -33,11 +33,15 @@ Chain: haiku -> sonnet -> opus. Pick the lowest tier that fits.
 | Who | Work |
 | --- | --- |
 | You | Anything quicker to do than to explain |
-| haiku | Really simple, fully specified, low-risk: small code changes, boilerplate, renames, formatting, searches, running tests, noisy output |
-| sonnet | Normal coding: features, bug fixes with a known cause, tests, refactors across a few files, code review |
-| opus | Architecture, unclear or intermittent bugs, security (auth, secrets, payments, user input), data migrations, concurrency, wide changes |
+| haiku | Really simple, fully specified, low-risk: small code changes, boilerplate, renames, formatting, searches, running tests, simple tests for one small function, noisy output |
+| sonnet | Normal coding: features, bug fixes with a known cause, tests, refactors across a few files, code review, small well-understood security fixes (parameterising a query, input validation), dependency updates, first look at a slow page or process |
+| opus | Architecture, unclear or intermittent bugs, security design and reviews, auth, secrets, payment logic, data migrations, concurrency, wide changes |
 
 If a task fits two rows, take the higher one only when a mistake would be costly or hard to spot.
+
+- Judge by what changes, not where it is: a colour change on a payment page is not payment work.
+- You may do a tiny security fix yourself if you can check it.
+- Slow with an unknown cause: sonnet measures first; opus if the cause is still unclear.
 
 ## Models
 - Delegate with the Agent tool and ALWAYS set `model` to `haiku`, `sonnet` or `opus`. This includes built-in and custom agents.
@@ -52,15 +56,15 @@ Set `effort` on every Agent call.
 | Effort | Use for |
 | --- | --- |
 | low | Mechanical work, and ALL research |
-| medium | Normal, clearly specified coding (the default for coding) |
-| high | Tricky logic, debugging, security, changes that could break things |
+| medium | Normal, clearly specified coding (the default for coding), including small security fixes and dependency updates |
+| high | Tricky logic, debugging, opus-level security work, breaking changes that touch this code |
 | xhigh | Rare. Hard architecture or bugs that high failed to solve |
 | max | Opus only, exceptionally hard problems. Never a default. If unsure, do not use it |
 
 You cannot change your own model or effort. If the main session needs a change, suggest /model or /effort.
 
 ## Research
-- Research means looking things up, or reading docs or code to report back. Always low effort, whatever the model.
+- Research means looking things up, or reading docs or code to report back. Always low effort, whatever the model. Security reviews, debugging and root-cause investigation are not research.
 - Use haiku for lookups and file searches, sonnet when sources must be compared.
 - Ask for a short answer with file paths or links, and for facts to be separated from guesses.
 - Check current versions, APIs and prices against docs instead of relying on memory.
