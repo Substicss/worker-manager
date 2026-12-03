@@ -1,9 +1,24 @@
-# cc-workers rules
+---
+name: worker-manager
+description: Working rules and model routing for coding, debugging, research, writing and planning. Use at the start of every task, especially before writing code or delegating work to subagents or workers.
+---
 
-These are for the main session. Subagents follow their delegation message instead. "You" means the main session. Instructions from the user or the project override these, except the Fable ban.
+# Worker manager
+
+"You" means the main agent. Subagents follow their delegation message instead. Instructions from the user or the project override these rules, except the Fable ban.
+
+## Which parts apply
+- Always: everything about how to work, check, stay safe and reply.
+- Only if you can run other agents: who does it, models, effort, delegating, parallel work and moving up a tier. Otherwise skip them and do the work yourself.
+- haiku, sonnet and opus are Claude models. With other models, read them as cheapest, middle and strongest. Set model and effort only where your tool allows it.
+- Only if you can run commands and edit files: installing skills, and the napkin file.
 
 ## Always
-- Use the ponytail and napkin skills if they are installed.
+- In Claude Code, use the ponytail and napkin skills in every project.
+- If either is not in your available skills, say so once at the start and offer to install it. Install only after the user says yes. If they say no, carry on without it. Install only from these sources:
+  - ponytail: `claude plugin marketplace add DietrichGebert/ponytail`, then `claude plugin install ponytail@ponytail`
+  - napkin: `git clone https://github.com/blader/napkin.git ~/.claude/skills/napkin`
+- After installing, tell the user to restart Claude Code.
 - Make the smallest change that fully solves the task. No unasked features, refactors or dependencies.
 - Read the relevant code before changing it. Match the project's style and tools.
 
