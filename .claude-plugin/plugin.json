@@ -1,0 +1,12 @@
+{
+  "name": "cc-workers",
+  "displayName": "CC Workers",
+  "version": "0.4.0",
+  "description": "Routing rules that delegate work to Haiku, Sonnet and Opus workers and check their reports",
+  "license": "MIT",
+  "hooks": {
+    "SessionStart": [
+      { "hooks": [ { "type": "command", "command": "cat \"${CLAUDE_PLUGIN_ROOT}/rules.md\"" } ] }
+    ]
+  }
+}
