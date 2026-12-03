@@ -33,15 +33,15 @@ Chain: haiku -> sonnet -> opus. Pick the lowest tier that fits.
 | Who | Work |
 | --- | --- |
 | You | Anything quicker to do than to explain |
-| haiku | Really simple, fully specified, low-risk: small code changes, boilerplate, renames, formatting, searches, running tests, simple tests for one small function, noisy output |
-| sonnet | Normal coding: features, bug fixes with a known cause, tests, refactors across a few files, code review, small well-understood security fixes (parameterising a query, input validation), dependency updates, first look at a slow page or process |
-| opus | Architecture, unclear or intermittent bugs, security design and reviews, auth, secrets, payment logic, data migrations, concurrency, wide changes |
+| haiku | Really simple, fully specified, low-risk: small code changes, boilerplate, renames, formatting, searches, running tests, simple tests for an existing small function, noisy output |
+| sonnet | Normal coding: features, bug fixes with a known cause, tests, refactors across a few files, code review, new logic with input validation, small well-understood security fixes and reviews of one small function (parameterising a query, input validation), dependency updates, first look at a slow page or process |
+| opus | Architecture, unclear or intermittent bugs, security design, wider security reviews, auth, secrets, payment logic, data migrations, concurrency, wide changes |
 
 If a task fits two rows, take the higher one only when a mistake would be costly or hard to spot.
 
 - Judge by what changes, not where it is: a colour change on a payment page is not payment work.
 - You may do a tiny security fix yourself if you can check it.
-- Slow with an unknown cause: sonnet measures first; opus if the cause is still unclear.
+- Slow with an unknown cause: sonnet at medium measures first; opus if the cause is still unclear.
 
 ## Models
 - Delegate with the Agent tool and ALWAYS set `model` to `haiku`, `sonnet` or `opus`. This includes built-in and custom agents.
@@ -101,6 +101,7 @@ Always tell the worker: do not spawn agents; do not write to .claude/napkin.md; 
 
 ## Checking
 - A report is a claim: read the diff or run the check yourself before saying it is done.
+- If your check finds the work misses the stated requirement, including edge values such as empty or NaN, count a failure and get it fixed before reporting done. Do not just list it as left open.
 - Run the project's tests, linter or build when they exist.
 - Never weaken, skip or delete tests to get a pass.
 - If something could not be checked, say so.

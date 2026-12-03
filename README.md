@@ -9,7 +9,7 @@ One skill that tells your AI how to work: which model takes which job, how much 
 Works in PowerShell, macOS and Linux:
 
 ```
-git clone https://github.com/Substicss/cc-workers "$HOME/.claude/skills/worker-manager"
+git clone https://github.com/Substicss/worker-manager "$HOME/.claude/skills/worker-manager"
 ```
 
 Restart Claude Code. It then works in all your projects.
@@ -38,7 +38,7 @@ Code execution must be turned on.
 ### Codex
 
 ```
-git clone https://github.com/Substicss/cc-workers "$HOME/.agents/skills/worker-manager"
+git clone https://github.com/Substicss/worker-manager "$HOME/.agents/skills/worker-manager"
 ```
 
 ### ChatGPT and other AI tools
