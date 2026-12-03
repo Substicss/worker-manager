@@ -1,5 +1,5 @@
 {
   "name": "cc-workers",
-  "owner": { "name": "cc-workers maintainer" },
+  "owner": { "name": "Subs" },
   "plugins": [ { "name": "cc-workers", "source": "./", "description": "Delegate work to Haiku, Sonnet and Opus workers" } ]
 }
